@@ -1,5 +1,5 @@
 /* Welcome surprise: blooming flowers -> envelope -> letter -> homepage.
-   Exposes window.startIntro(onEnter). onEnter is called when she taps "Enter Our Little Place". */
+   Exposes window.startIntro(onEnter). onEnter is called when she taps "Enter Our Secret Place". */
 (() => {
   const intro = document.getElementById("intro");
   if (!intro) return;

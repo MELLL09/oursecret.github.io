@@ -1,4 +1,4 @@
-# A Little Place for Us
+# A Secret Place for Us
 
 Private two-person site: a letter, a polaroid memory scrapbook, and a day counter. Sign-in, data and photos live in Supabase (free plan), so both phones see the same things.
 
@@ -27,7 +27,10 @@ One Memories page holds the polaroid gallery. Pick a month (or All months), then
 
 ## Installable app (PWA) and sharing
 The site is an installable app: `manifest.webmanifest`, `sw.js` (service worker), `offline.html`, `pwa.js` and the `icons/` folder. App files load fresh when online and fall back to saved copies offline. Login, database and photos always go to Supabase and are never cached by the app.
-Needs HTTPS to install. Host the whole folder free on Netlify (drag the folder to app.netlify.com/drop, then sign up to keep it), Cloudflare Pages, or GitHub Pages, then send the link. On Android, Chrome offers Install. On iPhone, open the link in Safari, Share, Add to Home Screen. The footer also has an **Install app** button.
+Needs HTTPS to install. Host it free on GitHub Pages: put the site files at the top of a public repo, then Settings, Pages, Deploy from a branch, main, / (root). Send the link it gives you. On Android, Chrome offers Install. On iPhone, open the link in Safari, Share, Add to Home Screen. The footer also has an **Install app** button.
+
+## The proposal
+On a first visit on each device, before the passcode, a screen asks "Will you be my girlfriend?". **Yes** saves the answer on that device, plays a little heart burst, then shows the passcode box. **No** only says "Try again" (Yes grows a bit each time). Files: `proposal.js`, `proposal.css`, the `#proposal` section and a tiny script in the head of `index.html`. To see it again while testing, run `localStorage.removeItem("lpfu-proposal")` in the browser console and refresh, or open the site in a private window.
 
 ## Safety
 - Only the publishable key goes in `config.js`. Never put `sb_secret_...` anywhere in the site.

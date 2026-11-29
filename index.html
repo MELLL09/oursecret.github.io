@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#fbf6f2">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="A private little place for our letters, memories and wishes.">
+  <meta name="description" content="Our secret place for letters, memories and wishes.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Our Place">
+  <meta name="apple-mobile-web-app-title" content="Secret Place">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>A Little Place for Us</title>
+  <title>A Secret Place for Us</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
@@ -21,8 +21,25 @@
   <link rel="stylesheet" href="intro.css">
   <link rel="stylesheet" href="scrapbook.css">
   <link rel="stylesheet" href="bucket.css">
+  <link rel="stylesheet" href="proposal.css">
+  <script>try { if (localStorage.getItem("lpfu-proposal") !== "yes" && sessionStorage.getItem("lpfu-unlocked") !== "1") document.documentElement.setAttribute("data-proposal", "ask"); } catch (e) { document.documentElement.setAttribute("data-proposal", "ask"); }</script>
 </head>
 <body>
+  <!-- The question, before the passcode. Shown once per device until she says yes (see proposal.js). -->
+  <section class="proposal" id="proposal" role="dialog" aria-modal="true" aria-labelledby="proposalTitle">
+    <div class="proposal-hearts" id="proposalHearts" aria-hidden="true"></div>
+    <div class="proposal-card">
+      <div class="waiting-heart">♡</div>
+      <p class="eyebrow">A QUESTION FOR YOU</p>
+      <h1 id="proposalTitle">Will you be my <span>girlfriend?</span></h1>
+      <p class="proposal-note" id="proposalNote" role="status" aria-live="polite"></p>
+      <div class="proposal-actions">
+        <button class="button button-primary proposal-yes" id="proposalYes" type="button">Yes ♡</button>
+        <button class="proposal-no" id="proposalNo" type="button">No</button>
+      </div>
+    </div>
+  </section>
+
   <section class="lock-screen" id="lockScreen">
     <div class="lock-card">
       <div class="waiting-heart">♡</div>
@@ -74,20 +91,20 @@
     <div class="intro-scene intro-letter-scene">
       <article class="intro-letter" id="introLetter" tabindex="-1" aria-label="Your welcome letter">
         <span class="intro-letter-heart" aria-hidden="true">&#9829;</span>
-        <p class="reveal-line" style="--i:0">Hi, I made a little place just for you.</p>
+        <p class="reveal-line" style="--i:0">Hi Joan Aquino, I made a secret place just for us.</p>
         <p class="reveal-line" style="--i:1">I wanted to create something special where we can keep our memories, little moments, and things that make us smile.</p>
-        <p class="reveal-line" style="--i:2">I hope this little place brings you happiness. Take your time exploring it.</p>
-        <p class="reveal-line intro-letter-closing" style="--i:3">Welcome to our little place.</p>
-        <button class="button button-primary intro-button reveal-line" id="enterPlaceBtn" type="button" style="--i:4">Enter Our Little Place</button>
+        <p class="reveal-line" style="--i:2">I hope this secret place brings you happiness. Take your time exploring it.</p>
+        <p class="reveal-line intro-letter-closing" style="--i:3">Welcome to our secret place.</p>
+        <button class="button button-primary intro-button reveal-line" id="enterPlaceBtn" type="button" style="--i:4">Enter Our Secret Place</button>
       </article>
     </div>
   </section>
 
   <div class="app-shell" id="appShell" hidden>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="A Little Place for Us home">
+      <a class="brand" href="#" aria-label="A Secret Place for Us home">
         <span class="brand-mark">♡</span>
-        <span>A Little Place for Us</span>
+        <span>A Secret Place for Us</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav class="nav" id="mainNav" aria-label="Main navigation">
@@ -275,7 +292,7 @@
 
   <dialog id="installDialog" class="letter-dialog">
     <button class="dialog-close" id="closeInstall" aria-label="Close">×</button>
-    <p class="eyebrow">INSTALL OUR LITTLE PLACE</p>
+    <p class="eyebrow">INSTALL OUR SECRET PLACE</p>
     <h2>Add it to your home screen</h2>
     <p><strong>iPhone or iPad (Safari):</strong> tap the Share button <span aria-hidden="true">⬆</span>, then <em>Add to Home Screen</em>, then <em>Add</em>.</p>
     <p><strong>Android (Chrome):</strong> tap the ⋮ menu, then <em>Install app</em> or <em>Add to Home screen</em>.</p>
@@ -311,6 +328,7 @@
   <script src="scrapbook.js"></script>
   <script src="bucket.js"></script>
   <script src="intro.js"></script>
+  <script src="proposal.js"></script>
   <script src="lock.js"></script>
   <script src="pwa.js"></script>
 </body>

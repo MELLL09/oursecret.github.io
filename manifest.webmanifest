@@ -1,7 +1,7 @@
 {
-  "name": "A Little Place for Us",
-  "short_name": "Our Place",
-  "description": "A private little place for our letters, memories and wishes.",
+  "name": "A Secret Place for Us",
+  "short_name": "Secret Place",
+  "description": "Our secret place for letters, memories and wishes.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

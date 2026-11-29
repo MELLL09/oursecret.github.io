@@ -1,10 +1,10 @@
-/* Service worker for A Little Place for Us.
+/* Service worker for A Secret Place for Us.
    - App files: network first (so updates arrive on the next open), cached copy when offline.
    - Fonts and library scripts: cached after first use.
    - Supabase (login, database, private photos) is NEVER cached or touched here. */
 const VERSION = "lpfu-v1";
 const SHELL = ["./", "index.html", "offline.html", "styles.css", "intro.css", "scrapbook.css", "bucket.css",
-  "config.js", "script.js", "scrapbook.js", "bucket.js", "intro.js", "lock.js", "pwa.js", "manifest.webmanifest",
+  "config.js", "script.js", "scrapbook.js", "bucket.js", "intro.js", "lock.js", "pwa.js", "proposal.css", "proposal.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 const LIBS = ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
   "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"];

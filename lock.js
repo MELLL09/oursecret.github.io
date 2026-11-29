@@ -33,7 +33,7 @@
     shell.hidden = true;
     lockScreen.hidden = false;
     input.value = "";
-    input.focus();
+    if (!window.proposalPending) input.focus(); // the proposal screen focuses it after Yes
   }
 
   function openApp(withReveal) {

@@ -38,11 +38,11 @@ menuToggle.addEventListener("click", () => {
 
 /* ---------- Letter (editable, saved in this browser) ---------- */
 const DEFAULT_LETTER = {
-  greeting: "To someone special,",
+  greeting: "For you Jooo,",
   body:
-    "This little place is still just beginning, but I made it because I want somewhere to keep the moments that make me smile. I hope that, over time, we can fill it with pictures, laughter, silly game screenshots, and memories that mean something to us.\n\n" +
+    "This Secret place is still just beginning, but I made it because I want somewhere to keep the moments that make us smile. I hope that, over time, we can fill it with pictures, laughter, silly game screenshots, and memories that mean something to me.\n\n" +
     "Until then, here's a little reminder: I'm glad our paths crossed.",
-  sign: "With love ♡"
+  sign: "From lemlem ♡"
 };
 let letter = { ...DEFAULT_LETTER, ...loadJSON("lpfu-letter", {}) };
 

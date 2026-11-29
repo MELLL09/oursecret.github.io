@@ -1,0 +1,18 @@
+/* Proposal screen: shown before the passcode, once per device, until she says yes. */
+.proposal { display: none; position: fixed; inset: 0; z-index: 200; place-items: center; padding: 24px 16px; overflow-y: auto; background: radial-gradient(ellipse at 50% 38%, #fffaf4 0%, #fdeee9 48%, #f8d9de 100%); transition: opacity .6s ease; }
+html[data-proposal="ask"] .proposal { display: grid; }
+.proposal.leaving { opacity: 0; pointer-events: none; }
+.proposal-card { position: relative; z-index: 1; width: min(460px, 100%); padding: 44px 30px 36px; text-align: center; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: 0 26px 60px rgba(150,80,95,.18); animation: fadeUp .9s ease both; }
+.proposal-card h1 { margin: 6px 0 14px; font-size: clamp(32px, 8vw, 44px); letter-spacing: -1px; line-height: 1.15; }
+.proposal-note { min-height: 36px; margin: 0 0 18px; color: var(--rose-dark); font-family: "Caveat", "Segoe Script", cursive; font-size: 27px; }
+.proposal-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px; }
+.proposal-yes { min-width: 130px; min-height: 52px; font-size: 15px; background: var(--rose-dark); box-shadow: 0 10px 22px rgba(169,101,118,.32); transform: scale(var(--grow, 1)); transition: transform .3s ease, background .2s ease; }
+.proposal-yes:hover { background: #955566; }
+.proposal-yes:focus-visible, .proposal-no:focus-visible { outline: 3px solid rgba(201,130,145,.55); outline-offset: 3px; }
+.proposal-no { min-width: 100px; min-height: 52px; padding: 0 24px; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--muted); font-size: 15px; }
+.proposal-no.shake { animation: nope .45s ease; }
+@keyframes nope { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+.proposal-hearts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.proposal-hearts span { position: absolute; bottom: -30px; left: var(--l); color: var(--rose); font-size: var(--s); opacity: 0; animation: heartRise var(--t) ease-out var(--d) forwards; }
+@keyframes heartRise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-105vh) scale(1.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .proposal-card, .proposal-no.shake { animation: none; } .proposal-hearts { display: none; } .proposal-yes { transition: none; } }
