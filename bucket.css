@@ -1,0 +1,32 @@
+/* Someday, With You (bucket list). Uses the palette from styles.css and the scrapbook look. */
+.bucket-progress { max-width: 640px; margin-bottom: 8px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.bucket-progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: "Playfair Display", Georgia, serif; }
+.bucket-progress-top strong { font-size: 22px; font-weight: 500; }
+.bucket-progress-top span { color: var(--rose-dark); font-size: 20px; font-style: italic; }
+.bar { height: 10px; margin-top: 14px; overflow: hidden; border-radius: 10px; background: var(--rose-pale); }
+.bar span { display: block; width: 0; height: 100%; border-radius: 10px; background: linear-gradient(90deg, #e7aab8, var(--rose)); transition: width .6s ease; }
+.bfilter { padding: 8px 13px; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--muted); font-size: 12px; }
+.bfilter.active { border-color: var(--rose-pale); background: var(--rose-pale); color: var(--rose-dark); }
+.bucket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px 28px; padding: 14px 6px 8px; }
+.wish { position: relative; padding: 12px 12px 14px; border-radius: 3px; background: #fff; transform: rotate(var(--tilt, 0deg)); box-shadow: 0 10px 28px rgba(95,65,58,.16), 0 1px 3px rgba(95,65,58,.12); animation: scrapIn .6s ease both; animation-delay: calc(var(--n, 0) * 60ms); }
+.wish .tape { top: -10px; }
+.wish:nth-child(3n+2) .tape { background: rgba(255,236,190,.82); transform: translateX(-50%) rotate(2.5deg); }
+.wish:nth-child(3n) .tape { background: rgba(214,232,222,.82); }
+.wish-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--rose-pale); color: var(--rose); font-size: 38px; }
+.wish-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wish h3 { margin: 12px 0 2px; font: 600 25px/1.15 "Caveat", "Segoe Script", cursive; overflow-wrap: anywhere; }
+.wish p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+.wish-foot { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.wish-done { min-height: 34px; padding: 6px 13px; border: 1px solid var(--rose); border-radius: 18px; background: transparent; color: var(--rose-dark); font-size: 12px; font-weight: 700; }
+.wish-done.on { background: var(--rose); color: #fff; }
+.wish-mini { min-height: 34px; padding: 0 4px; border: 0; background: transparent; color: #b3a6a0; font-size: 12px; }
+.wish-mini:hover { color: var(--rose-dark); }
+.wish-mini.danger { margin-left: auto; }
+.stamp { position: absolute; z-index: 3; top: 22px; left: -6px; padding: 3px 12px; border: 2px solid #c0445a; border-radius: 6px; background: rgba(255,255,255,.92); color: #c0445a; font: 600 17px "Caveat", cursive; transform: rotate(-6deg); }
+.wish.done .wish-photo img { filter: saturate(.9); }
+.bucket-dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); }
+.check-row { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; font-size: 14px; color: var(--ink); }
+.check-row input { width: 18px; height: 18px; accent-color: var(--rose); }
+@media (max-width: 680px) { .bucket-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; } .wish h3 { font-size: 21px; } .bucket-dialog { padding: 28px 20px; } }
+@media (max-width: 460px) { .bucket-grid { grid-template-columns: 1fr; gap: 30px 0; } }
+@media (prefers-reduced-motion: reduce) { .wish { animation: none; } .bar span { transition: none; } }

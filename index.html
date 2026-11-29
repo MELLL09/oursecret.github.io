@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf6f2">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A private little place for our letters, memories and wishes.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Our Place">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>A Little Place for Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="scrapbook.css">
+  <link rel="stylesheet" href="bucket.css">
+</head>
+<body>
+  <section class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="waiting-heart">♡</div>
+      <p class="eyebrow" id="lockEyebrow">JUST FOR US</p>
+      <h2 class="lock-title" id="lockTitle">Welcome back</h2>
+      <p class="lock-copy" id="lockCopy">Enter our passcode to come in.</p>
+      <form id="lockForm" autocomplete="off">
+        <div id="rowCurrent">
+          <label class="sr-only" for="lockCurrent">Passcode</label>
+          <input class="lock-input" type="password" id="lockCurrent" placeholder="Passcode" inputmode="numeric" autocomplete="off">
+        </div>
+        <p class="lock-error" id="lockError" role="alert"></p>
+        <button class="button button-primary lock-submit" id="lockSubmit" type="submit">Unlock</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Welcome surprise: shown after the passcode is accepted (flowers -> envelope -> letter) -->
+  <section class="gift-intro" id="intro" data-stage="flowers" aria-label="A welcome gift" hidden>
+    <div class="intro-petals" id="introPetals" aria-hidden="true"></div>
+
+    <div class="intro-scene intro-flowers" aria-hidden="true">
+      <div class="bouquet" id="introBouquet"></div>
+    </div>
+
+    <div class="intro-scene intro-envelope">
+      <div class="envelope-wrap">
+        <div class="envelope" aria-hidden="true">
+          <div class="env-back"></div>
+          <div class="env-paper"></div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <svg class="env-seal" viewBox="0 0 32 30" focusable="false">
+            <defs>
+              <linearGradient id="sealGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#df6277"/>
+                <stop offset="1" stop-color="#b03650"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 28.5C4 19.5 1 12.5 1 8.2 1 3.8 4.4 1 8.4 1c3.3 0 6.1 2 7.6 5C17.5 3 20.300 1 23.600 1 27.600 1 31 3.800 31 8.200c0 4.300-3 11.300-15 20.300Z" fill="url(#sealGrad)"/>
+            <ellipse cx="10" cy="8" rx="4" ry="2.400" fill="#fff" opacity=".28" transform="rotate(-30 10 8)"/>
+          </svg>
+        </div>
+      </div>
+      <p class="intro-message">A little something I made just for you.</p>
+      <button class="button button-primary intro-button" id="openLetterBtn" type="button">Open Your Letter</button>
+    </div>
+
+    <div class="intro-scene intro-letter-scene">
+      <article class="intro-letter" id="introLetter" tabindex="-1" aria-label="Your welcome letter">
+        <span class="intro-letter-heart" aria-hidden="true">&#9829;</span>
+        <p class="reveal-line" style="--i:0">Hi, I made a little place just for you.</p>
+        <p class="reveal-line" style="--i:1">I wanted to create something special where we can keep our memories, little moments, and things that make us smile.</p>
+        <p class="reveal-line" style="--i:2">I hope this little place brings you happiness. Take your time exploring it.</p>
+        <p class="reveal-line intro-letter-closing" style="--i:3">Welcome to our little place.</p>
+        <button class="button button-primary intro-button reveal-line" id="enterPlaceBtn" type="button" style="--i:4">Enter Our Little Place</button>
+      </article>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="A Little Place for Us home">
+        <span class="brand-mark">♡</span>
+        <span>A Little Place for Us</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="memories">Memories</button>
+        <button class="nav-link" data-page="someday">Someday, With You ♡</button>
+        <button class="nav-link" data-page="calendar">Our Calendar</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page active" id="home">
+        <div class="welcome">
+          <p class="eyebrow">A LITTLE SPACE JUST FOR US</p>
+          <h1>For you, <span>with love.</span></h1>
+          <p class="intro">A small place for the words, moments, and memories I never want us to lose.</p>
+        </div>
+
+        <article class="letter-card">
+          <div class="letter-topline"><span>✉</span><span>A LETTER FOR YOU</span></div>
+          <h2>A little note</h2>
+          <p class="letter-copy" id="letterPreview"></p>
+          <p class="signature" id="letterSignature">With love, always ♡</p>
+          <button class="text-button" id="openLetter">Read the letter <span>→</span></button>
+        </article>
+
+        <article class="today-card" id="todayCard" hidden></article>
+
+      </section>
+
+      <section class="page" id="memories">
+        <div class="section-heading">
+          <p class="eyebrow">THE LITTLE THINGS WE KEEP</p>
+          <h1>Our little <span>memories.</span></h1>
+          <p class="intro">Every picture holds a story worth remembering. Pick a month, then download it with every original photo.</p>
+        </div>
+        <div class="memory-toolbar">
+          <div class="filter-list" role="group" aria-label="Filter memories">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="favorites">♥ Favorites</button>
+            <button class="filter" data-filter="dates">Our Dates</button>
+            <button class="filter" data-filter="occasions">Special Occasions</button>
+            <button class="filter" data-filter="random">Random Moments</button>
+            <button class="filter" data-filter="travel">Travel Together</button>
+          </div>
+          <button class="upload-button new-memory" type="button">＋ New memory</button>
+        </div>
+        <div class="memory-tools">
+          <input class="text-field" type="search" id="memorySearch" placeholder="Search titles and stories…" aria-label="Search memories">
+          <select class="text-field" id="monthSelect" aria-label="Choose a month"></select>
+          <button class="text-button" id="downloadStory" type="button">⬇ Download Monthly Memories</button>
+          <button class="text-button" id="savePicture" type="button">🖼 Save as picture</button>
+        </div>
+        <p class="scrap-status" id="memoryStatus" role="status" hidden></p>
+        <div class="memory-grid scrapbook" id="memoryGrid"></div>
+        <p class="privacy-note">Our memories are saved privately in the cloud, so we both see the same ones on any device.</p>
+      </section>
+
+      <section class="page" id="someday">
+        <div class="section-heading">
+          <p class="eyebrow">THINGS WE DREAM OF DOING</p>
+          <h1>Someday, <span>with you ♡</span></h1>
+          <p class="intro">Our bucket list. Add a wish, tick it off when we do it, and keep the photo.</p>
+        </div>
+        <article class="bucket-progress">
+          <div class="bucket-progress-top"><strong id="bucketCount">No wishes yet</strong><span id="bucketPct">0%</span></div>
+          <div class="bar" role="progressbar" aria-label="Bucket list progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bucketBar"></span></div>
+        </article>
+        <div class="memory-toolbar">
+          <div class="filter-list" role="group" aria-label="Filter wishes">
+            <button class="bfilter active" data-bfilter="all">All</button>
+            <button class="bfilter" data-bfilter="todo">To do</button>
+            <button class="bfilter" data-bfilter="done">Done ♡</button>
+          </div>
+          <button class="upload-button new-wish" type="button">＋ New wish</button>
+        </div>
+        <p class="scrap-status" id="bucketStatus" role="status" hidden></p>
+        <div class="bucket-grid" id="bucketGrid"></div>
+      </section>
+
+      <section class="page" id="calendar">
+        <div class="section-heading">
+          <p class="eyebrow">A DATE WE'LL ALWAYS REMEMBER</p>
+          <h1>Our <span>calendar.</span></h1>
+          <p class="intro" id="calendarIntro">No countdown just yet. We'll start counting when you both decide it's time.</p>
+        </div>
+        <article class="waiting-card">
+          <div class="waiting-heart">♡</div>
+          <p class="eyebrow" id="calendarEyebrow">OUR STORY IS WAITING</p>
+          <h2 id="calendarTitle">The day you say yes.</h2>
+          <p class="waiting-copy" id="calendarCopy">Whenever that day comes, we'll save it here as the beginning of our story.</p>
+          <div class="counter"><strong id="dayCount">—</strong><span id="dayLabel">days together</span></div>
+          <p class="date-placeholder" id="dateText">Our special date hasn't been set yet.</p>
+          <p class="next-milestone" id="nextMilestone" hidden></p>
+          <p class="next-milestone" id="dayMilestone" hidden></p>
+          <form class="date-form" id="dateForm">
+            <label for="dateInput" class="sr-only">Our special date</label>
+            <input type="date" id="dateInput" required>
+            <button class="button button-primary" type="submit">Save our date</button>
+          </form>
+          <button class="text-button" id="clearDate" type="button" hidden>Clear the date</button>
+        </article>
+        <p class="quiet-note">No rush. Some things are worth letting happen naturally. ♡</p>
+      </section>
+    </main>
+
+    <footer><span>Made with care</span><span>♡</span><span class="footer-actions"><button class="text-button" id="installBtn" type="button" hidden>Install app</button><button class="text-button" id="lockNow" type="button">Lock</button></span></footer>
+  </div>
+
+  <dialog id="letterDialog" class="letter-dialog">
+    <button class="dialog-close" id="closeLetter" aria-label="Close">×</button>
+    <p class="eyebrow">A LETTER FOR YOU</p>
+    <div id="letterView">
+      <h2 id="letterGreeting"></h2>
+      <div id="letterBody"></div>
+      <p class="signature" id="letterSignatureView"></p>
+      <button class="text-button" id="editLetter" type="button">✎ Edit this letter</button>
+    </div>
+    <form id="letterForm" hidden>
+      <label class="field-label" for="greetingInput">Greeting</label>
+      <input class="text-field" id="greetingInput" maxlength="80">
+      <label class="field-label" for="bodyInput">Your words</label>
+      <textarea class="text-field" id="bodyInput" rows="9"></textarea>
+      <label class="field-label" for="signInput">Sign-off</label>
+      <input class="text-field" id="signInput" maxlength="60">
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">Save letter</button>
+        <button class="text-button" id="cancelEdit" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="photoDialog" class="photo-dialog">
+    <button class="dialog-close" id="closePhoto" aria-label="Close">×</button>
+    <img id="photoLarge" alt="">
+    <button class="button button-primary photo-save" id="savePhoto" type="button">⬇ Download original</button>
+  </dialog>
+
+  <dialog id="memoryDialog" class="letter-dialog memory-dialog">
+    <button class="dialog-close" id="closeMemory" aria-label="Close">×</button>
+    <p class="eyebrow" id="memoryCategory"></p>
+    <h2 id="memoryTitle"></h2>
+    <div class="memory-date" id="memoryDate"></div>
+    <div class="memory-photos" id="memoryPhotos"></div>
+    <div class="memory-story" id="memoryStory"></div>
+    <div class="memory-by" id="memoryBy"></div>
+    <div class="memory-actions">
+      <button class="text-button" id="favMemory" type="button"></button>
+      <button class="text-button" id="editMemory" type="button">✎ Edit</button>
+      <button class="text-button danger" id="deleteMemory" type="button">Delete</button>
+    </div>
+  </dialog>
+
+  <dialog id="memoryFormDialog" class="letter-dialog memory-form-dialog">
+    <button class="dialog-close" id="closeMemoryForm" aria-label="Close">×</button>
+    <p class="eyebrow" id="formEyebrow">A NEW MEMORY</p>
+    <form id="memoryForm" novalidate>
+      <label class="field-label" for="memTitle">Title</label>
+      <input class="text-field" id="memTitle" maxlength="80" placeholder="Our first coffee date">
+      <div class="form-row">
+        <div><label class="field-label" for="memDate">Date it happened</label><input class="text-field" type="date" id="memDate"></div>
+        <div><label class="field-label" for="memCategory">Category</label>
+          <select class="text-field" id="memCategory">
+            <option value="dates">Our Dates</option>
+            <option value="occasions">Special Occasions</option>
+            <option value="random">Random Moments</option>
+            <option value="travel">Travel Together</option>
+          </select></div>
+      </div>
+      <label class="field-label" for="memStory">The story</label>
+      <textarea class="text-field" id="memStory" rows="5" maxlength="4000" placeholder="What happened, and why it matters…"></textarea>
+      <label class="field-label" for="memPhotos">Photos (JPG or PNG, kept in full quality)</label>
+      <div class="photo-previews" id="photoPreviews"></div>
+      <label class="photo-add" id="photoAddLabel" for="memPhotos">＋ Add photos</label>
+      <input type="file" id="memPhotos" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden>
+      <p class="photo-hint" id="photoCount"></p>
+      <p class="lock-error" id="memFormError" role="alert"></p>
+      <div class="form-actions">
+        <button class="button button-primary" id="memSave" type="submit">Save memory</button>
+        <button class="text-button" id="memCancel" type="button">Cancel</button>
+        <span class="save-progress" id="memProgress" role="status"></span>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="installDialog" class="letter-dialog">
+    <button class="dialog-close" id="closeInstall" aria-label="Close">×</button>
+    <p class="eyebrow">INSTALL OUR LITTLE PLACE</p>
+    <h2>Add it to your home screen</h2>
+    <p><strong>iPhone or iPad (Safari):</strong> tap the Share button <span aria-hidden="true">⬆</span>, then <em>Add to Home Screen</em>, then <em>Add</em>.</p>
+    <p><strong>Android (Chrome):</strong> tap the ⋮ menu, then <em>Install app</em> or <em>Add to Home screen</em>.</p>
+  </dialog>
+
+  <dialog id="bucketDialog" class="letter-dialog bucket-dialog">
+    <button class="dialog-close" id="closeBucket" aria-label="Close">×</button>
+    <p class="eyebrow" id="bucketEyebrow">A NEW WISH</p>
+    <form id="bucketForm" novalidate>
+      <label class="field-label" for="bTitle">Title</label>
+      <input class="text-field" id="bTitle" maxlength="80" placeholder="Watch the sunrise together">
+      <label class="field-label" for="bDesc">Description</label>
+      <textarea class="text-field" id="bDesc" rows="4" maxlength="1000" placeholder="Where, when, why it matters…"></textarea>
+      <label class="field-label" for="bPhoto">Photo (optional)</label>
+      <div class="photo-previews" id="bPreview"></div>
+      <label class="photo-add" id="bAddLabel" for="bPhoto">＋ Add a photo</label>
+      <input type="file" id="bPhoto" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+      <label class="check-row"><input type="checkbox" id="bDone"> We did this ♡</label>
+      <div id="bDoneRow" hidden><label class="field-label" for="bDate">Completed on</label><input class="text-field" type="date" id="bDate"></div>
+      <p class="lock-error" id="bError" role="alert"></p>
+      <div class="form-actions">
+        <button class="button button-primary" id="bSave" type="submit">Save wish</button>
+        <button class="text-button" id="bCancel" type="button">Cancel</button>
+        <span class="save-progress" id="bProgress" role="status"></span>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="scrapbook.js"></script>
+  <script src="bucket.js"></script>
+  <script src="intro.js"></script>
+  <script src="lock.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
